@@ -175,3 +175,256 @@
   </script>
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GAMEBOX</title>
+  <style>
+    body {
+      background-color: #0f172a;
+      color: #ffffff;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 50px 20px;
+      margin: 0;
+    }
+
+    h1 {
+      color: #38bdf8;
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+
+    .oyun-alani {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 24px;
+      margin-top: 30px;
+    }
+
+    .oyun-karti {
+      background-color: #1e293b;
+      border-radius: 14px;
+      padding: 28px 24px;
+      width: 340px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    input {
+      width: 130px;
+      padding: 12px;
+      font-size: 1.1rem;
+      border-radius: 8px;
+      border: 2px solid #334155;
+      background-color: #0f172a;
+      color: #ffffff;
+      text-align: center;
+      margin-top: 12px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #38bdf8;
+    }
+
+    button {
+      background-color: #22c55e;
+      color: white;
+      border: none;
+      padding: 11px 18px;
+      font-size: 0.98rem;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 14px;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background-color: #16a34a;
+    }
+
+    .ikinci-buton {
+      background-color: #38bdf8;
+      color: #0f172a;
+      margin-left: 6px;
+    }
+
+    .ikinci-buton:hover {
+      background-color: #0ea5e9;
+    }
+
+    .secim-buton {
+      background-color: #334155;
+      color: #ffffff;
+      margin: 6px 4px 0 4px;
+    }
+
+    .secim-buton:hover {
+      background-color: #475569;
+    }
+
+    .bilgi {
+      margin-top: 16px;
+      font-size: 0.95rem;
+      color: #cbd5e1;
+    }
+
+    .mesaj {
+      margin-top: 16px;
+      padding: 10px;
+      border-radius: 8px;
+      background-color: #0f172a;
+      font-weight: bold;
+      min-height: 24px;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎮 GAMEBOX</h1>
+  <p>Oyun dünyasına hoş geldin! İki oyundan birini seç ve oynamaya başla.</p>
+
+  <div class="oyun-alani">
+    <!-- 1. OYUN: SAYI TAHMİN OYUNU -->
+    <div class="oyun-karti">
+      <h2>Sayı Tahmin Oyunu</h2>
+      <p>1 ile 10 arasında tuttuğum sayıyı bul:</p>
+
+      <input type="number" id="tahminGirdisi" min="1" max="10" placeholder="1 - 10">
+      <br>
+      <button onclick="tahminEt()">Tahmin Et</button>
+      <button class="ikinci-buton" onclick="yeniOyun()">Yeni Tur</button>
+
+      <div class="bilgi">
+        Kalan Can: <span id="canSayisi">3</span> | Skor: <span id="skorSayisi">0</span>
+      </div>
+
+      <div class="mesaj" id="mesajAlani">Sayı yazıp Tahmin Et'e bas!</div>
+    </div>
+
+    <!-- 2. OYUN: TAŞ - KAĞIT - MAKAS -->
+    <div class="oyun-karti">
+      <h2>Taş - Kağıt - Makas</h2>
+      <p>Bilgisayara karşı hamleni seç:</p>
+
+      <div>
+        <button class="secim-buton" onclick="tkmOyna('Taş')">🪨 Taş</button>
+        <button class="secim-buton" onclick="tkmOyna('Kağıt')">📄 Kağıt</button>
+        <button class="secim-buton" onclick="tkmOyna('Makas')">✂️ Makas</button>
+      </div>
+
+      <button class="ikinci-buton" onclick="tkmSifirla()">Skoru Sıfırla</button>
+
+      <div class="bilgi">
+        Sen: <span id="senSkor">0</span> | Bilgisayar: <span id="pcSkor">0</span>
+      </div>
+
+      <div class="mesaj" id="tkmMesaj">Bir hamle seçerek başla!</div>
+    </div>
+  </div>
+
+  <script>
+    // --- SAYI TAHMİN OYUNU ---
+    let tutulanSayi = Math.floor(Math.random() * 10) + 1;
+    let kalanCan = 3;
+    let skor = 0;
+    let oyunBitti = false;
+
+    const girdi = document.getElementById("tahminGirdisi");
+    const mesajAlani = document.getElementById("mesajAlani");
+
+    girdi.addEventListener("keydown", function(olay) {
+      if (olay.key === "Enter") {
+        tahminEt();
+      }
+    });
+
+    function ekraniGuncelle() {
+      document.getElementById("canSayisi").textContent = kalanCan;
+      document.getElementById("skorSayisi").textContent = skor;
+    }
+
+    function tahminEt() {
+      const tahmin = Number(girdi.value);
+
+      if (oyunBitti) {
+        mesajAlani.textContent = "Bu tur bitti! 'Yeni Tur' butonuna bas.";
+        return;
+      }
+
+      if (!tahmin || tahmin < 1 || tahmin > 10) {
+        mesajAlani.textContent = "Lütfen 1 ile 10 arasında bir sayı gir!";
+        return;
+      }
+
+      if (tahmin === tutulanSayi) {
+        skor += 10;
+        oyunBitti = true;
+        mesajAlani.textContent = "🎉 Tebrikler! Doğru bildin: " + tutulanSayi;
+      } else {
+        kalanCan -= 1;
+        if (kalanCan <= 0) {
+          kalanCan = 0;
+          oyunBitti = true;
+          mesajAlani.textContent = "💥 Canın bitti! Tuttuğum sayı: " + tutulanSayi;
+        } else if (tahmin < tutulanSayi) {
+          mesajAlani.textContent = "⬆️ Daha BÜYÜK bir sayı dene!";
+        } else {
+          mesajAlani.textContent = "⬇️ Daha KÜÇÜK bir sayı dene!";
+        }
+      }
+
+      ekraniGuncelle();
+      girdi.value = "";
+      girdi.focus();
+    }
+
+    function yeniOyun() {
+      tutulanSayi = Math.floor(Math.random() * 10) + 1;
+      kalanCan = 3;
+      oyunBitti = false;
+      mesajAlani.textContent = "Yeni sayı tutuldu, bol şans!";
+      girdi.value = "";
+      girdi.focus();
+      ekraniGuncelle();
+    }
+
+    // --- TAŞ - KAĞIT - MAKAS ---
+    let senSkor = 0;
+    let pcSkor = 0;
+    const secenekler = ["Taş", "Kağıt", "Makas"];
+
+    function tkmOyna(secim) {
+      const pcSecim = secenekler[Math.floor(Math.random() * secenekler.length)];
+      const tkmMesaj = document.getElementById("tkmMesaj");
+
+      if (secim === pcSecim) {
+        tkmMesaj.textContent = "🤝 Berabere! İkiniz de " + secim + " seçtiniz.";
+      } else if (
+        (secim === "Taş" && pcSecim === "Makas") ||
+        (secim === "Kağıt" && pcSecim === "Taş") ||
+        (secim === "Makas" && pcSecim === "Kağıt")
+      ) {
+        senSkor += 1;
+        tkmMesaj.textContent = "🎉 Kazandın! " + secim + ", " + pcSecim + " seçimini yendi.";
+      } else {
+        pcSkor += 1;
+        tkmMesaj.textContent = "🤖 Bilgisayar kazandı! " + pcSecim + ", " + secim + " seçimini yendi.";
+      }
+
+      document.getElementById("senSkor").textContent = senSkor;
+      document.getElementById("pcSkor").textContent = pcSkor;
+    }
+
+    function tkmSifirla() {
+      senSkor = 0;
+      pcSkor = 0;
+      document.getElementById("senSkor").textContent = 0;
+      document.getElementById("pcSkor").textContent = 0;
+      document.getElementById("tkmMesaj").textContent = "Skor sıfırlandı, yeni tura başla!";
+    }
+  </script>
+</body>
+</html>
