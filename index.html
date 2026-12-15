@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GAMEBOX</title>
+    <style>
+        body {
+            background-color: #0f172a;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 50px 20px;
+            margin: 0;
+        }
+        h1 {
+            color: #38bdf8;
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+        .oyun-karti {
+            background-color: #1e293b;
+            border-radius: 12px;
+            padding: 20px;
+            max-width: 350px;
+            margin: 30px auto;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+        button {
+            background-color: #22c55e;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #16a34a;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🎮 GAMEBOX</h1>
+    <p>Oyun dünyasına hoş geldin!</p>
+
+    <div class="oyun-karti">
+        <h2>Sayı Tahmin Oyunu</h2>
+        <p>1 ile 10 arasında tuttuğum sayıyı bulabilir misin?</p>
+        <button onclick="oyna()">Oyna</button>
+    </div>
+
+    <script>
+        function oyna() {
+            const tutulan = Math.floor(Math.random() * 10) + 1;
+            const tahmin = prompt("1 ile 10 arasında bir sayı tahmin et:");
+            
+            if (tahmin == tutulan) {
+                alert("Tebrikler! Doğru bildin: " + tutulan);
+            } else if (tahmin !== null) {
+                alert("Maalesef yanlış! Tuttuğum sayı: " + tutulan);
+            }
+        }
+    </script>
+
+</body>
+</html>
